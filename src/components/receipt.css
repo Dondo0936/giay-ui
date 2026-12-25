@@ -1,0 +1,238 @@
+.hoadon {
+  --do: #b3122a; /* mực đỏ của hóa đơn và con dấu */
+  position: relative;
+}
+
+/* Khe máy in. Với giấy viết tay thì khe thu lại thành cái kẹp. */
+.hoadon__khe {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  margin-inline: auto;
+  border-radius: 6px;
+  background: var(--muc);
+  transition:
+    width 360ms var(--em),
+    height 360ms var(--em);
+}
+
+/* Chỉ cắt mép trên, để bóng đổ ở ba cạnh còn lại vẫn hiện */
+.hoadon__cua {
+  margin: -6px var(--le-giay) 0;
+  clip-path: inset(0 -60px -80px);
+}
+
+.hoadon__to {
+  position: relative;
+  container-type: inline-size; /* cỡ chữ bên trong tính theo bề ngang tờ giấy (cqi) */
+  padding: 34px var(--dem-giay) 28px;
+}
+
+.hoadon__to > :not(.hoadon__bong) {
+  position: relative;
+}
+
+/* Bóng đổ theo đúng mép giấy, kể cả mép răng cưa */
+.hoadon__bong {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.1)) drop-shadow(0 14px 18px rgb(0 0 0 / 0.14));
+}
+
+.hoadon__mat {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--giay);
+}
+
+/* Cao cố định để vân giấy đứng yên khi hóa đơn dài ra */
+.hoadon__van {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 600px;
+  mix-blend-mode: multiply;
+}
+
+/* Bóng của khe in lên đầu tờ giấy */
+.hoadon__mat::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 18px;
+  background: linear-gradient(rgb(0 0 0 / 0.22), transparent);
+}
+
+/* 1. Giấy ô ly, kẹp ở trên và hơi nghiêng */
+
+.hoadon[data-kind='note'] {
+  --le-giay: 32px;
+  --dem-giay: 30px;
+}
+
+.hoadon[data-kind='note'] .hoadon__khe {
+  z-index: 1;
+  width: 76px;
+  height: 20px;
+}
+
+.hoadon[data-kind='note'] .hoadon__cua {
+  margin-top: -12px;
+  clip-path: none;
+}
+
+.hoadon[data-kind='note'] .hoadon__to {
+  padding-top: 42px;
+  rotate: -1.2deg;
+  transform-origin: top;
+  animation: kep-giay 620ms var(--em) both;
+}
+
+.hoadon[data-kind='note'] .hoadon__mat {
+  background:
+    linear-gradient(90deg, transparent 17px, rgb(226 60 80 / 0.5) 17px 18px, transparent 18px),
+    repeating-linear-gradient(transparent 0 13px, rgb(90 140 220 / 0.19) 13px 14px),
+    repeating-linear-gradient(90deg, transparent 0 13px, rgb(90 140 220 / 0.19) 13px 14px),
+    var(--giay);
+}
+
+.hoadon[data-kind='note'] .hoadon__mat::after {
+  display: none;
+}
+
+@keyframes kep-giay {
+  from {
+    translate: 0 -18px;
+    rotate: 5deg;
+    opacity: 0;
+  }
+}
+
+/* 2. Giấy cuộn máy tính tiền: hẹp, xé răng cưa, in ra từng nấc */
+
+.hoadon[data-kind='till'] {
+  --le-giay: 38px;
+  --dem-giay: 24px;
+}
+
+.hoadon[data-kind='till'] .hoadon__to {
+  padding-bottom: 34px;
+  animation: in-cuon 900ms steps(12) both;
+}
+
+.hoadon[data-kind='till'] .hoadon__mat {
+  --rang: 6px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--rang)) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / calc(var(--rang) * 2) var(--rang) round;
+}
+
+@keyframes in-cuon {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+/* 3. Hóa đơn đỏ: rộng nhất, khung đôi, hoa văn và con dấu */
+
+.hoadon[data-kind='invoice'] {
+  --le-giay: 12px;
+  --dem-giay: 34px;
+}
+
+.hoadon[data-kind='invoice'] .hoadon__to {
+  padding-block: 44px 38px;
+  animation: in-to 900ms var(--em) both;
+}
+
+.hoadon[data-kind='invoice'] .hoadon__mat {
+  background: #fff3f2;
+}
+
+.hoadon[data-kind='invoice'] .hoadon__mat::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 16px 12px 12px;
+  border: 1px solid var(--do);
+  outline: 2px solid var(--do);
+  outline-offset: 2px;
+}
+
+.hoadon__hoa {
+  position: absolute;
+  right: -90px;
+  bottom: -70px;
+  width: 400px;
+  fill: none;
+  stroke: var(--do);
+  stroke-width: 0.6;
+  opacity: 0.13;
+}
+
+.hoadon__to > .hoadon__moc {
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  width: 78px;
+  rotate: 11deg;
+  fill: none;
+  stroke: var(--do);
+  mix-blend-mode: multiply;
+  animation: dong-moc 260ms 820ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+.hoadon__moc text {
+  fill: var(--do);
+  stroke: none;
+  font: 700 17px var(--chu);
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+}
+
+@keyframes in-to {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+@keyframes dong-moc {
+  from {
+    scale: 1.7;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 419px) {
+  .hoadon[data-kind='note'] {
+    --le-giay: 14px;
+    --dem-giay: 28px;
+  }
+
+  .hoadon[data-kind='till'] {
+    --le-giay: 24px;
+    --dem-giay: 20px;
+  }
+
+  .hoadon[data-kind='invoice'] {
+    --le-giay: 4px;
+    --dem-giay: 26px;
+  }
+}
+
+@media (max-width: 359px) {
+  .hoadon[data-kind='note'] {
+    --le-giay: 8px;
+    --dem-giay: 24px;
+  }
+
+  .hoadon[data-kind='till'] {
+    --le-giay: 14px;
+    --dem-giay: 16px;
+  }
+
+  .hoadon[data-kind='invoice'] {
+    --le-giay: 0px;
+    --dem-giay: 22px;
+  }
+}

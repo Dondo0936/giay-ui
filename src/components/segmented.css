@@ -1,0 +1,54 @@
+.chon {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--so-o), minmax(0, 1fr));
+  padding: var(--dem);
+  border-radius: var(--bo-ngoai);
+  background: var(--ranh);
+}
+
+.chon::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--dem);
+  left: var(--dem);
+  width: calc((100% - 2 * var(--dem)) / var(--so-o));
+  border-radius: var(--bo);
+  background: var(--muc);
+  translate: calc(100% * var(--o));
+  transition: translate 340ms var(--em);
+}
+
+.chon label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--cao, 44px);
+  font-weight: 600;
+}
+
+.chon input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chon span {
+  color: var(--muc-nhat);
+  transition: color 160ms;
+}
+
+.chon label:hover span {
+  color: var(--muc);
+}
+
+.chon input:checked + span {
+  color: var(--giay);
+}
+
+.chon:has(:focus-visible) {
+  outline: 2px solid var(--muc);
+  outline-offset: 3px;
+}

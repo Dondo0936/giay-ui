@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Giấy UI, phim giới thiệu</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #fff;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      #root > img,
+      #root > video {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+      }
+      #chu,
+      #ket {
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1920" data-height="1080">
+      <img id="anh-tuong" class="clip" src="assets/canh/tuong.webp" alt="" data-start="0" data-duration="0.5" data-track-index="0" />
+      <img id="anh-vo" class="clip" src="assets/canh/vo.webp" alt="" data-start="0.5" data-duration="0.5" data-track-index="0" />
+      <img id="anh-pho" class="clip" src="assets/canh/pho.webp" alt="" data-start="2" data-duration="0.5" data-track-index="0" />
+      <img id="anh-mocdo" class="clip" src="assets/canh/mocdo.webp" alt="" data-start="3" data-duration="0.5" data-track-index="0" />
+      <img id="anh-rap" class="clip" src="assets/canh/rap.webp" alt="" data-start="5" data-duration="0.5" data-track-index="0" />
+      <img id="anh-cho" class="clip" src="assets/canh/cho.webp" alt="" data-start="6.5" data-duration="0.5" data-track-index="0" />
+      <img id="anh-lich" class="clip" src="assets/canh/lich.webp" alt="" data-start="8" data-duration="0.5" data-track-index="0" />
+      <img id="anh-mat" class="clip" src="assets/canh/mat.webp" alt="" data-start="9" data-duration="0.5" data-track-index="0" />
+      <img id="anh-tet" class="clip" src="assets/canh/tet.webp" alt="" data-start="10.5" data-duration="0.266667" data-track-index="0" />
+      <img id="anh-non" class="clip" src="assets/canh/non.webp" alt="" data-start="10.766667" data-duration="0.233333" data-track-index="0" />
+      <img id="anh-sen" class="clip" src="assets/canh/sen.webp" alt="" data-start="11" data-duration="0.266667" data-track-index="0" />
+      <img id="anh-xe" class="clip" src="assets/canh/xe.webp" alt="" data-start="11.266667" data-duration="0.233333" data-track-index="0" />
+      <img id="anh-gach" class="clip" src="assets/canh/gach.webp" alt="" data-start="11.5" data-duration="0.166667" data-track-index="0" />
+      <img id="anh-ghe" class="clip" src="assets/canh/ghe.webp" alt="" data-start="11.666667" data-duration="0.166667" data-track-index="0" />
+      <img id="anh-dieu" class="clip" src="assets/canh/dieu.webp" alt="" data-start="11.833333" data-duration="0.166667" data-track-index="0" />
+
+      <video id="man-viet-tay" class="clip" src="assets/canh/viet-tay.mp4" data-start="1" data-duration="1" data-track-index="1" muted playsinline></video>
+      <video id="man-in-ra" class="clip" src="assets/canh/in-ra.mp4" data-start="2.5" data-duration="0.5" data-track-index="1" muted playsinline></video>
+      <video id="man-dong-dau" class="clip" src="assets/canh/dong-dau.mp4" data-start="3.5" data-duration="1.5" data-track-index="1" muted playsinline></video>
+      <video id="man-xe-giay" class="clip" src="assets/canh/xe-giay.mp4" data-start="5.5" data-duration="1" data-track-index="1" muted playsinline></video>
+      <video id="man-duyet-don" class="clip" src="assets/canh/duyet-don.mp4" data-start="7" data-duration="1" data-track-index="1" muted playsinline></video>
+      <video id="man-chon-ngay" class="clip" src="assets/canh/chon-ngay.mp4" data-start="8.5" data-duration="0.5" data-track-index="1" muted playsinline></video>
+      <video id="man-nghe-may" class="clip" src="assets/canh/nghe-may.mp4" data-start="9.5" data-duration="1" data-track-index="1" muted playsinline></video>
+
+      <div id="chu" data-composition-id="chu" data-composition-src="compositions/chu.html" data-start="0" data-duration="12" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="ket" data-composition-id="ket" data-composition-src="compositions/ket.html" data-start="12" data-duration="4" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <audio id="tieng-nhac" src="assets/am/nhac-giay.mp3" data-start="0" data-duration="16" data-volume="0.88" data-track-index="4"></audio>
+      <audio id="tieng-but" src="assets/am/but.mp3" data-start="1.033333" data-duration="0.966667" data-volume="3.9" data-track-index="5"></audio>
+      <audio id="tieng-in" src="assets/am/may-in.mp3" data-start="2.5" data-duration="0.5" data-media-start="0.98" data-volume="1.8" data-track-index="6"></audio>
+      <audio id="tieng-dau-1" src="assets/am/dong-dau.mp3" data-start="3.966667" data-duration="0.3" data-volume="0.75" data-track-index="7"></audio>
+      <audio id="tieng-xe" src="assets/am/xe-giay.mp3" data-start="5.5" data-duration="0.5" data-volume="0.6" data-track-index="8"></audio>
+      <audio id="tieng-nhan-1" src="assets/am/chuot.mp3" data-start="7.166667" data-duration="0.3" data-media-start="1.81" data-volume="0.5" data-track-index="9"></audio>
+      <audio id="tieng-dau-2" src="assets/am/dong-dau.mp3" data-start="7.533333" data-duration="0.3" data-volume="0.75" data-track-index="10"></audio>
+      <audio id="tieng-nhan-2" src="assets/am/chuot.mp3" data-start="8.7" data-duration="0.3" data-media-start="1.81" data-volume="0.5" data-track-index="11"></audio>
+      <audio id="tieng-may" src="assets/am/nghe-may.mp3" data-start="9.866667" data-duration="0.5" data-volume="0.5" data-track-index="12"></audio>
+      <audio id="tieng-dau-3" src="assets/am/dong-dau.mp3" data-start="13" data-duration="0.3" data-volume="0.9" data-track-index="13"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

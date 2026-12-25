@@ -1,0 +1,26 @@
+.tick {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset 260ms ease-out,
+    opacity 80ms;
+}
+
+.tick[data-on='false'] {
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+/* Dấu tích xuất hiện cùng thông báo thì vẽ luôn từ đầu */
+@starting-style {
+  .tick {
+    stroke-dashoffset: 1;
+  }
+}

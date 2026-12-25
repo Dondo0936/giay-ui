@@ -1,0 +1,76 @@
+:root {
+  --nen: #fff;
+  --giay: #fff;
+  --muc: #151515;
+  --muc-nhat: #53575d; /* chữ phụ, đạt 7:1 trên nền trắng và 4.8:1 trên trời xanh */
+  --ranh: #f0f1f3; /* rãnh chứa nút trượt */
+  --ke: rgb(0 0 0 / 0.1);
+  --bi: #2438c4; /* mực bút bi, chỉ dùng cho khoản được bớt */
+
+  --chu: 'Momo Trust Sans Variable', system-ui, sans-serif;
+  --chu-tay: 'Momo Signature', cursive; /* chữ viết tay, chỉ dùng cho khoản được bớt */
+
+  /* Góc đồng tâm: bo ngoài = bo trong + khoảng đệm */
+  --bo: 12px;
+  --dem: 4px;
+  --bo-ngoai: calc(var(--bo) + var(--dem));
+
+  --em: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip; /* nền trời rộng hết màn hình, tính cả thanh cuộn */
+  background: var(--nen);
+  color: var(--muc);
+  font: 400 16px/1.5 var(--chu);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--muc);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
