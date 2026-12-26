@@ -1,0 +1,7 @@
+{
+  "name": "quay",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

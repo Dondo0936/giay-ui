@@ -20,6 +20,9 @@ importers:
       '@floating-ui/react':
         specifier: ^0.27.20
         version: 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fontsource-variable/google-sans-code':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/momo-trust-sans':
         specifier: ^5.3.1
         version: 5.3.1
@@ -129,6 +132,9 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
+  '@fontsource-variable/google-sans-code@6.0.0':
+    resolution: {integrity: sha512-TXb/s1r49lgrwSB13ymNGlFfCNHgTyRdEFFarQDcLqHETr0mxIQrJVH61Flw42dNlhpYzvqzQOLvPwLqOJAdsQ==}
 
   '@fontsource-variable/momo-trust-sans@5.3.1':
     resolution: {integrity: sha512-3NWNiqLjg8g9rc6QPeEPcupv/3Xhe1Dk85+o+wXjBne91I2h/PPVMaUBlragIpJAC1ywj8m+aHRycFAZEeALzA==}
@@ -990,6 +996,8 @@ snapshots:
       tabbable: 6.5.3
 
   '@floating-ui/utils@0.2.13': {}
+
+  '@fontsource-variable/google-sans-code@6.0.0': {}
 
   '@fontsource-variable/momo-trust-sans@5.3.1': {}
 

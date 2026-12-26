@@ -16,6 +16,7 @@
     "@dnd-kit/abstract": "^0.5.4",
     "@dnd-kit/react": "^0.5.4",
     "@floating-ui/react": "^0.27.20",
+    "@fontsource-variable/google-sans-code": "^6.0.0",
     "@fontsource-variable/momo-trust-sans": "^5.3.1",
     "@fontsource/momo-signature": "^6.0.0",
     "@number-flow/react": "^0.6.2",

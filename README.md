@@ -22,6 +22,7 @@ pnpm dev
 | Pricing | `/` | Say how many shops you have, and the plan, price and bill follow. | [`plans.ts`](src/pages/pricing/plans.ts) |
 | Video editor | `/dung-phim/` | Cut, caption and export MP4 in the browser. Nothing is uploaded. | [`library.ts`](src/pages/editor/library.ts) |
 | AI agents | `/tro-ly/` | Chat with a team of assistants and approve their work. Scripted demo, no AI connected. | [`sample.ts`](src/pages/agent/sample.ts), [`script.ts`](src/pages/agent/script.ts) |
+| Coding agent | `/viet-ma/` | Give an agent coding tasks, comment on its diffs, then commit and merge. The agent is scripted; files, tests, preview and terminal run for real in the browser. PRs stay on the page. | [`sample.ts`](src/pages/coder/sample.ts), [`script.ts`](src/pages/coder/script.ts) |
 
 Tested in Chrome only.
 
@@ -35,8 +36,8 @@ The film is made with [HyperFrames](https://github.com/heygen-com/hyperframes). 
 
 - **Images** are generated with Google Flow, including the street scenes in the film. They are not photographs.
 - **Sounds** by davidbain, kalisemorrison, elliotlp and Masgame are CC0 from Freesound. The rest, music included, is synthesised.
-- **Fonts** are Momo Trust Sans and Momo Signature, both OFL-1.1.
-- **Ideas** came from [MoMo](https://www.momo.vn/tai-app) (pricing), [HeyGen](https://www.heygen.com/blog/how-to-edit-ai-videos-faster-with-ai-studio), HyperFrames Studio and [OpenCut](https://github.com/OpenCut-app/OpenCut) (editor), [Grok Bot](https://docs.x.ai/grok-bot/bots) (agents), and launch films by Claude and Zerion. Giấy UI is not affiliated with any of them, and its pages use none of their code or assets.
+- **Fonts** are Momo Trust Sans, Momo Signature and Google Sans Code, all OFL-1.1.
+- **Ideas** came from [MoMo](https://www.momo.vn/tai-app) (pricing), [HeyGen](https://www.heygen.com/blog/how-to-edit-ai-videos-faster-with-ai-studio), HyperFrames Studio and [OpenCut](https://github.com/OpenCut-app/OpenCut) (editor), [Grok Bot](https://docs.x.ai/grok-bot/bots) (agents), [Claude Code](https://code.claude.com/docs/en/desktop) and [Codex](https://developers.openai.com/codex/app/review) (coding agent), and launch films by Claude and Zerion. Giấy UI is not affiliated with any of them, and its pages use none of their code or assets.
 
 ## License
 
