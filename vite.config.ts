@@ -10,5 +10,6 @@ export default defineConfig({
     'bang-gia': page('index.html'),
     'dung-phim': page('dung-phim/index.html'),
     'tro-ly': page('tro-ly/index.html'),
+    'viet-ma': page('viet-ma/index.html'),
   },
 });

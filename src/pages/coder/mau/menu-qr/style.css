@@ -1,0 +1,23 @@
+body {
+  max-width: 420px;
+  margin: auto;
+  padding: 32px 20px;
+  color: #151515;
+  font: 17px/1.5 'Momo Trust Sans', system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+dd {
+  margin: 0;
+}
