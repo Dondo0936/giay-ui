@@ -4,9 +4,9 @@
 
 Giao diện web tiếng Việt, mã nguồn mở. Nền trắng, một bầu trời gradient, còn lại là giấy.
 
-[![Phim giới thiệu Giấy UI: tờ giấy ghi Giấy UI đứng trước bầu trời gradient](docs/giay-ui.jpg)](docs/giay-ui.mp4)
+![Phim giới thiệu Giấy UI: một tờ giấy đứng yên, thế giới quanh nó thay đổi](docs/giay-ui.gif)
 
-Bấm vào hình để xem phim giới thiệu (16 giây, có tiếng).
+[Xem bản có tiếng](docs/giay-ui.mp4)
 
 ## Chạy thử
 
@@ -17,12 +17,37 @@ pnpm dev
 
 ## Các trang
 
-| Trang | Đường dẫn | Mô tả | Dữ liệu mẫu |
-| --- | --- | --- | --- |
-| Bảng giá | `/` | Chọn số cửa hàng, rồi gói, giá và hóa đơn đổi theo. | [`plans.ts`](src/pages/pricing/plans.ts) |
-| Dựng phim | `/dung-phim/` | Cắt phim, thêm phụ đề và xuất MP4 ngay trong trình duyệt. Không tải gì lên mạng. | [`library.ts`](src/pages/editor/library.ts) |
-| Trợ lý AI | `/tro-ly/` | Trò chuyện với một nhóm trợ lý và duyệt việc họ làm. Bản mẫu chạy theo kịch bản, chưa nối AI. | [`sample.ts`](src/pages/agent/sample.ts), [`script.ts`](src/pages/agent/script.ts) |
-| Viết mã | `/viet-ma/` | Giao việc cho một trợ lý viết mã, nhận xét từng chỗ nó sửa, rồi commit và merge. Trợ lý chạy theo kịch bản, còn tệp, test, trang xem thử và terminal chạy thật trong trình duyệt. PR chỉ có trong trang này. | [`sample.ts`](src/pages/coder/sample.ts), [`script.ts`](src/pages/coder/script.ts) |
+### Bảng giá
+
+Chọn số cửa hàng, rồi gói, giá và hóa đơn đổi theo.
+
+Đường dẫn `/`, dữ liệu mẫu ở [`plans.ts`](src/pages/pricing/plans.ts)
+
+![Trang bảng giá với ba căn nhà giấy và tờ hóa đơn đỏ](docs/bang-gia.webp)
+
+### Dựng phim
+
+Cắt phim, thêm phụ đề và xuất MP4 ngay trong trình duyệt. Không tải gì lên mạng.
+
+Đường dẫn `/dung-phim/`, dữ liệu mẫu ở [`library.ts`](src/pages/editor/library.ts)
+
+![Trang dựng phim với lời, màn chiếu, ngăn chỉnh sửa và bàn dựng](docs/dung-phim.webp)
+
+### Trợ lý AI
+
+Trò chuyện với một nhóm trợ lý và duyệt việc họ làm. Bản mẫu chạy theo kịch bản, chưa nối AI.
+
+Đường dẫn `/tro-ly/`, dữ liệu mẫu ở [`sample.ts`](src/pages/agent/sample.ts), [`script.ts`](src/pages/agent/script.ts)
+
+![Trang trợ lý AI với đơn hàng đang chờ duyệt](docs/tro-ly.webp)
+
+### Viết mã
+
+Giao việc cho một trợ lý viết mã, nhận xét từng chỗ nó sửa, rồi commit và merge. Trợ lý chạy theo kịch bản, còn tệp, test, trang xem thử và terminal chạy thật trong trình duyệt. PR chỉ có trong trang này.
+
+Đường dẫn `/viet-ma/`, dữ liệu mẫu ở [`sample.ts`](src/pages/coder/sample.ts), [`script.ts`](src/pages/coder/script.ts)
+
+![Trang viết mã với khung chat, bản xem thử và các chỗ đã sửa](docs/viet-ma.webp)
 
 Mới thử trên Chrome.
 
