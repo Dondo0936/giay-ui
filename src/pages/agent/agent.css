@@ -2460,6 +2460,7 @@ mark {
 .may__nha > div {
   display: flex;
   gap: 1.2em;
+  max-width: calc(100% - 1.6em);
   padding: 0.9em 1.2em;
   border-radius: 1.4em;
   background: rgb(255 255 255 / 0.86);
@@ -2468,8 +2469,10 @@ mark {
 .may__nha button {
   display: grid;
   justify-items: center;
+  align-content: start;
   gap: 0.4em;
-  width: 7em;
+  width: min(7em, 26cqw);
+  min-width: 0;
   padding: 0;
   border: 0;
   background: none;
@@ -3642,6 +3645,11 @@ section [data-sonner-toaster] {
   font-family: var(--chu) !important;
 }
 
+/* Thông báo đang trượt vào hoặc ra thì không chặn nút bên dưới */
+.bao:is([data-mounted='false'], [data-removed='true']) {
+  pointer-events: none;
+}
+
 /* Tìm */
 
 .tim__nen {
@@ -3813,7 +3821,16 @@ section [data-sonner-toaster] {
 }
 
 .goi__mat {
-  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  container-type: size;
+}
+
+.goi__mat .mat {
+  --co: min(208px, max(48px, calc(100cqmin * 0.84))) !important;
 }
 
 .goi__mat[data-phase='connect'] {
@@ -3883,6 +3900,18 @@ section [data-sonner-toaster] {
   display: flex;
   gap: 24px;
   padding-bottom: 8px;
+}
+
+@media (max-height: 660px) {
+  .goi__loi,
+  .goi__het {
+    min-height: 68px;
+  }
+
+  .goi__cau {
+    min-height: 112px;
+    padding: 8px 0;
+  }
 }
 
 .goi-nho {
@@ -4102,6 +4131,31 @@ section [data-sonner-toaster] {
 
   .may-to .may__nha time {
     font-size: 64px;
+  }
+
+  .may-to .may__nha > div {
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .may-to .may__nha button {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 379px) {
+  .dong li {
+    grid-template-columns: 104px minmax(0, 1fr);
+    row-gap: 6px;
+    padding-block: 8px;
+  }
+
+  .dong li > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .dong__so {
+    text-align: left;
   }
 }
 

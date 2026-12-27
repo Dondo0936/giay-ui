@@ -14,7 +14,7 @@ import { Palette } from './Palette';
 import { answerOpen, begin, halt, openJob } from './play';
 import { Preview } from './Preview';
 import { Terminal } from './Terminal';
-import { useJob, useTho, type Job } from './tho';
+import { get, useJob, useTho, type Job } from './tho';
 import { Thread } from './Thread';
 
 const wide = (px: number) => matchMedia(`(min-width: ${px}px)`).matches;
@@ -93,9 +93,23 @@ export function CoderPage() {
       else if (event.altKey && event.code === 'KeyN') openJob(null);
       else if (event.altKey && place && job) toggle(place.value);
       else if (event.altKey && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
-        const rows = [...document.querySelectorAll<HTMLElement>('.t-hang > button:first-child')];
-        const at = rows.findIndex((one) => one.ariaCurrent === 'true');
-        rows[(at + (event.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length]?.click();
+        const { jobs, projects, open: current } = get();
+        const archived = !!job?.archived;
+        const pool = jobs.filter((one) => !!one.archived === archived);
+        const ordered = [
+          ...pool.filter((one) => one.pinned),
+          ...Object.keys(projects).flatMap((id) => pool.filter((one) => one.project === id && !one.pinned)),
+        ];
+        if (ordered.length) {
+          const at = ordered.findIndex((one) => one.id === current);
+          const next =
+            at === -1
+              ? event.key === 'ArrowDown'
+                ? 0
+                : ordered.length - 1
+              : (at + (event.key === 'ArrowDown' ? 1 : -1) + ordered.length) % ordered.length;
+          openJob(ordered[next].id);
+        }
       } else if (event.key === '?' && !typing) setKeys(true);
       else return;
       event.preventDefault();
@@ -221,13 +235,23 @@ export function CoderPage() {
           </div>
           {keys && <KeysView onClose={() => setKeys(false)} />}
           <Palette open={searching} job={job} onOpen={setSearching} onShow={show} onKeys={() => setKeys(true)} />
-          <Toaster
-            position="top-center"
-            containerAriaLabel="Thông báo"
-            offset={{ top: 52 }}
-            mobileOffset={{ top: 52 }}
-            toastOptions={{ className: 'bao' }}
-          />
+          {/*
+            Bấm thông báo xong thì trả tiêu điểm lại ngay, tránh việc thư viện kéo con trỏ về chỗ cũ khi người dùng đã chuyển sang ô khác.
+          */}
+          <div
+            onClick={() => {
+              const at = document.activeElement;
+              if (at instanceof HTMLElement && at.closest('[data-sonner-toaster]')) at.blur();
+            }}
+          >
+            <Toaster
+              position="top-center"
+              containerAriaLabel="Thông báo"
+              offset={{ top: 52 }}
+              mobileOffset={{ top: 52 }}
+              toastOptions={{ className: 'bao' }}
+            />
+          </div>
         </FloatingDelayGroup>
       </FloatingTree>
     </DeskContext>

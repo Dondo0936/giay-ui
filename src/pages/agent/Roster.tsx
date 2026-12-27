@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { PageNav } from '../../components/PageNav';
 import { clock, get, lastLine, newId, patchBot, set, useHoi, type Bot } from './hoi';
 import * as Icon from './icons';
 import { Face } from './Mask';
@@ -31,7 +32,9 @@ export function Roster({ onSearch }: { onSearch: () => void }) {
   return (
     <aside className="ds" aria-label="Trợ lý của bạn">
       <header className="ds__dau">
-        <h1>Hội</h1>
+        <h1>
+          <PageNav current="agent" />
+        </h1>
         <Tool label="Tìm" keys="⌘K" side="bottom" icon={<Icon.Search />} onClick={onSearch} />
         <Tool
           label="Thêm"

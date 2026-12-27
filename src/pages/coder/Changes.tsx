@@ -168,7 +168,7 @@ export function Changes({ job, target }: { job: Job; target?: { path: string } }
               {unfolded && (
                 <div>
                   {file.blocks.map((block, i) => {
-                    const lines = { job, path: file.path, writing, typing, onOpen: open, onText: setWriting, onClose: close };
+                    const lines = { job, path: file.path, writing, typing, onOpen: open, onText: setWriting, onClose: close, onBack: back };
                     if (block.kind === 'same') {
                       return <Same key={i} block={block} first={!i} last={i === file.blocks.length - 1} {...lines} />;
                     }
@@ -213,6 +213,7 @@ type LinesProps = {
   onOpen: (next: Writing) => void;
   onText: (next: Writing) => void;
   onClose: () => void;
+  onBack: () => void;
 };
 
 const NEAR = 3;
@@ -268,7 +269,7 @@ export function Code({ row, onNote }: { row: Row; onNote?: () => void }) {
 }
 
 function Lines({ rows, ...lines }: LinesProps & { rows: Row[] }) {
-  const { job, path, writing, onOpen, onClose } = lines;
+  const { job, path, writing, onOpen, onBack } = lines;
   return rows.map((row) => {
     if (row.now === undefined) return <Code key={`cu-${row.old}`} row={row} />;
     const at = row.now;
@@ -300,7 +301,7 @@ function Lines({ rows, ...lines }: LinesProps & { rows: Row[] }) {
                   icon={<Icon.Bin />}
                   onClick={() => {
                     patchJob(job.id, ({ notes: all }) => ({ notes: all.filter((one) => one.id !== note.id) }));
-                    onClose();
+                    onBack();
                   }}
                 />
               </>

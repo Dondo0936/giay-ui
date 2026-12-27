@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { PageNav } from '../../components/PageNav';
 import { MenuList, Tool, type Item, type Point } from '../agent/popups';
 import { selectOnce } from './desk';
 import * as Icon from './icons';
@@ -31,7 +32,9 @@ export function List({ onSearch, onKeys, onPick, onClose }: Props) {
     <nav className="t-ds" aria-label="Việc">
       <header className="t-dau">
         <Tool label="Đóng danh sách" keys="⌘B" icon={<Icon.Sidebar />} side="bottom" onClick={onClose} />
-        <h1>Thợ</h1>
+        <h1>
+          <PageNav current="coder" />
+        </h1>
       </header>
       <div className="t-ds__lenh">
         <Line icon={<Icon.Plus />} label="Việc mới" keys="⌥N" current={open === null} onClick={() => go(null)} />

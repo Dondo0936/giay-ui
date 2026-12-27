@@ -283,7 +283,6 @@ export function Composer({ bot, input, reply, onReply, files, onFiles, onAttach,
                 write(event.target.value);
                 look();
               }}
-              onSelect={look}
               onBlur={() => setHint(null)}
               onKeyDown={onKeyDown}
               onPaste={paste}

@@ -45,11 +45,13 @@ type DialogProps = {
   bare?: boolean;
   /** Đóng xong thì tiêu điểm về đâu. Không nói thì về nút đã mở hộp. */
   back?: RefObject<HTMLElement | null>;
+  /** Mở ra thì tiêu điểm vào phần tử thứ mấy trong hộp. Không nói thì vào nút đóng. */
+  first?: number;
   children: ReactNode;
 };
 
 /** Hộp thoại giữa màn hình. Trên điện thoại thành tấm giấy kéo từ dưới lên. */
-export function Dialog({ title, onClose, className = '', bare, back, children }: DialogProps) {
+export function Dialog({ title, onClose, className = '', bare, back, first, children }: DialogProps) {
   const nodeId = useFloatingNodeId();
   const { refs, context } = useFloating({ nodeId, open: true, onOpenChange: (open) => !open && onClose() });
   const { getFloatingProps } = useInteractions([
@@ -63,7 +65,7 @@ export function Dialog({ title, onClose, className = '', bare, back, children }:
         <FloatingOverlay className="nen-mo" lockScroll>
           <FloatingFocusManager
             context={context}
-            initialFocus={bare ? refs.floating : undefined}
+            initialFocus={bare ? refs.floating : first}
             returnFocus={back ?? true}
           >
             <div ref={refs.setFloating} className={`hop ${className}`} aria-label={title} {...getFloatingProps()}>

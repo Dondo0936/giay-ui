@@ -17,7 +17,7 @@ const BRIDGE = `(() => {
   let on = false;
   let last;
   const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;border:1.5px solid #2438c4;border-radius:4px;display:none';
+  box.style.cssText = 'position:fixed;z-index:9999;box-sizing:border-box;pointer-events:none;border:1.5px solid #2438c4;border-radius:4px;display:none';
   const hide = () => { box.style.display = 'none'; last = undefined; };
   addEventListener('message', (event) => {
     if (event.source !== parent || typeof event.data?.pick !== 'boolean') return;
@@ -30,7 +30,7 @@ const BRIDGE = `(() => {
     last = event.target;
     document.body.append(box);
     const at = last.getBoundingClientRect();
-    Object.assign(box.style, { display: 'block', left: at.left - 3 + 'px', top: at.top - 3 + 'px', width: at.width + 3 + 'px', height: at.height + 3 + 'px' });
+    Object.assign(box.style, { display: 'block', left: at.left - 3 + 'px', top: at.top - 3 + 'px', width: at.width + 6 + 'px', height: at.height + 6 + 'px' });
   });
   addEventListener('click', (event) => {
     if (!on) return;

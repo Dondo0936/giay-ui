@@ -202,8 +202,10 @@
   background: var(--giay);
 }
 
-.dau b {
-  width: calc(var(--rong-gay) - 16px);
+.dau > .giay-nav__nut {
+  width: auto;
+  margin-left: -8px;
+  padding-inline: 8px 6px;
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -2152,10 +2154,6 @@ button:active > .keo g:last-child {
     padding-inline: 16px 10px;
   }
 
-  .dau b {
-    width: auto;
-  }
-
   .dau__ten {
     flex: 1;
     min-width: 0;
@@ -2227,13 +2225,16 @@ button:active > .keo g:last-child {
     translate: 0 100%;
     transition:
       translate 320ms var(--em),
-      visibility 320ms;
+      visibility 0s 320ms;
   }
 
   .ngan[data-open='true'],
   .sua[data-open='true'] {
     visibility: visible;
     translate: 0;
+    transition:
+      translate 320ms var(--em),
+      visibility 0s;
   }
 
   .cau__tay {
@@ -2283,6 +2284,19 @@ button:active > .keo g:last-child {
     content: '';
     position: absolute;
     inset: -4px -8px -10px;
+  }
+}
+
+@media (max-width: 374px) {
+  .gay {
+    gap: 0;
+    padding-inline: 2px;
+  }
+
+  .gay button {
+    font-size: 11px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 }
 

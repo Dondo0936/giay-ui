@@ -87,12 +87,17 @@ export function Stage({ volume }: { volume: number }) {
     // Video chưa tua xong thì giữ nguyên hình cũ, thà chậm một nhịp còn hơn nháy trắng
     if (index >= 0 && !pick(shots[index].scene.id)) return;
     const pen = canvas.current!.getContext('2d')!;
-    // Đang dừng để sửa vật nào thì vật đó hiện trọn vẹn, dù mới ở đầu lúc hiện ra
-    const items = film.items.map((one) =>
-      one.id === selected && one.kind !== 'sound' ? ({ ...one, enter: 'none', exit: 'none' } as Layer) : one,
-    );
+    // Đang dừng thì mọi lớp trên khung hình đều hiện trọn vẹn, dù đứng ngay mép vào hay mép ra
+    const shown = playing
+      ? film
+      : {
+          ...film,
+          items: film.items.map((one) =>
+            one.kind !== 'sound' ? ({ ...one, enter: 'none', exit: 'none' } as Layer) : one,
+          ),
+        };
     const cuts = shots.map((shot) => ({ ...shot, scene: { ...shot.scene, join: 'none' as const } }));
-    draw(pen, playing ? film : { ...film, items }, trimming ? cuts : shots, time, pick);
+    draw(pen, shown, trimming ? cuts : shots, time, pick);
   }
 
   // Luôn gọi bản mới nhất của tick, dù ai gọi: đồng hồ, video vừa tua xong, hay lần vẽ này

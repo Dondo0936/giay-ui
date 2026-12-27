@@ -50,6 +50,7 @@ export function Timeline({ ref }: { ref: Ref<TimelineHandle> }) {
   const zero = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLDivElement>(null);
   const keep = useRef<{ time: number; x: number }>(undefined);
+  const dragged = useRef(false);
   const [lift, setLift] = useState<{ id: string; start: number; index: number }>();
   const [held, setHeld] = useState<{ id: string; shift: number }>();
   const [near, setNear] = useState<number>();
@@ -172,6 +173,7 @@ export function Timeline({ ref }: { ref: Ref<TimelineHandle> }) {
     const { id } = shot.scene;
     const grab = timeAt(event.clientX) - shot.start;
     const length = shot.end - shot.start;
+    const from = film.scenes.indexOf(shot.scene);
     const others = lay(film.scenes.filter((one) => one.id !== id));
     let last: { index: number } | undefined;
     dragging(
@@ -183,9 +185,14 @@ export function Timeline({ ref }: { ref: Ref<TimelineHandle> }) {
         last = { index };
         setLift({ id, start, index });
       },
-      () => {
+      (moved) => {
         setLift(undefined);
-        if (last) edit(moveScene(film, film.scenes.indexOf(shot.scene), last.index, linked));
+        if (!moved || !last || last.index === from) return;
+        const next = moveScene(film, from, last.index, linked);
+        if (!edit(next)) return;
+        dragged.current = true;
+        const placed = lay(next.scenes)[last.index];
+        seek(Math.min(Math.ceil(placed.start * FPS - 1e-6) / FPS, (placed.start + placed.end) / 2));
       },
     );
   }
@@ -219,24 +226,27 @@ export function Timeline({ ref }: { ref: Ref<TimelineHandle> }) {
     event.stopPropagation();
     const key = `mep:${edge}:${event.timeStamp}`;
     if ('scene' in one) {
-      const { scene, start } = one;
+      const { scene, start, end } = one;
       const limit = library.get(scene.source)!.duration;
       setTrimming(true);
       seek(clock.get());
+      const edgeAt = edge === 'start' ? start : end;
+      // Chốt mốc hút lúc bắt đầu kéo để đường cắt đi theo mép không tự hút ngược lại
+      const targets = points().filter((at) => Math.abs(at - edgeAt) > 1.5 / FPS);
       dragging(
         event,
         (now) => {
           creep(now.clientX);
-          const { start: to, at } = snapTo(timeAt(now.clientX), 0, points(), within);
+          const { start: to, at } = snapTo(timeAt(now.clientX), 0, targets, within);
           const next = trimScene(film, scene.id, edge, scene.from + (to - start) * scene.speed, limit, linked);
           const trimmed = next.scenes.find(({ id }) => id === scene.id)!;
           // Kéo mép trái: phần bên phải đứng yên tới khi thả tay, rồi mới khép lại
           setHeld(edge === 'start' ? { id: scene.id, shift: (trimmed.from - scene.from) / scene.speed } : undefined);
           setNear(at);
           edit(next, key);
-          const end = start + (trimmed.to - trimmed.from) / trimmed.speed;
+          const nextEnd = start + (trimmed.to - trimmed.from) / trimmed.speed;
           // Không dùng seek: nó dừng ở cuối phim cũ, trong khi cảnh cuối đang dài ra
-          clock.set(edge === 'start' ? start : toFrame(end) - 1 / FPS);
+          clock.set(edge === 'start' ? start : toFrame(nextEnd) - 1 / FPS);
         },
         () => {
           setTrimming(false);
@@ -247,11 +257,12 @@ export function Timeline({ ref }: { ref: Ref<TimelineHandle> }) {
       return;
     }
     const limit = 'source' in one ? library.get(one.source)!.duration : Infinity;
+    const targets = points(one.id);
     dragging(
       event,
       (now) => {
         creep(now.clientX);
-        const { start: to, at } = snapTo(timeAt(now.clientX), 0, points(one.id), within);
+        const { start: to, at } = snapTo(timeAt(now.clientX), 0, targets, within);
         setNear(at);
         edit(trimItem(film, one.id, edge, to, limit), key);
       },
@@ -417,10 +428,17 @@ export function Timeline({ ref }: { ref: Ref<TimelineHandle> }) {
           onPointerDown={(event) => {
             event.stopPropagation();
             if (event.button || (event.pointerType !== 'mouse' && selected !== one.id)) return;
+            dragged.current = false;
             select(one.id);
             liftScene(event, shot);
           }}
-          onClick={() => choose(shot)}
+          onClick={() => {
+            if (dragged.current) {
+              dragged.current = false;
+              return;
+            }
+            choose(shot);
+          }}
           onKeyDown={(event) => event.key === 'Enter' && choose(shot)}
         >
           <div className="manh__giay">

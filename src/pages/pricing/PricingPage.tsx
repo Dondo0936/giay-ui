@@ -1,6 +1,7 @@
 import NumberFlow from '@number-flow/react';
 import { useEffect, useRef, useState } from 'react';
 import { toast, Toaster } from 'sonner';
+import { PageNav } from '../../components/PageNav';
 import { Receipt } from '../../components/Receipt';
 import { Segmented } from '../../components/Segmented';
 import { Tick } from '../../components/Tick';
@@ -51,7 +52,10 @@ export function PricingPage() {
 
   return (
     <div className="trang" data-thanh={!buttonSeen}>
-      <header className="dau">Quầy</header>
+      <header className="dau">
+        <span>Quầy</span>
+        <PageNav current="pricing" variant="bar" />
+      </header>
 
       <main className="noidung">
         <div className="hoi">
@@ -167,13 +171,24 @@ export function PricingPage() {
         </button>
       </div>
 
-      <Toaster
-        position="bottom-center"
-        offset={{ bottom: 'var(--day)' }}
-        mobileOffset={{ bottom: 'var(--day)' }}
-        containerAriaLabel="Thông báo"
-        toastOptions={{ unstyled: true, classNames: { toast: 'bao', title: 'bao__ten', description: 'bao__ta' } }}
-      />
+      {/*
+        Bấm vào thông báo xong thì bỏ tiêu điểm ngay để thư viện không tự kéo tiêu điểm về nút cũ
+        khi người dùng đã bấm sang chỗ khác.
+      */}
+      <div
+        onClick={() => {
+          const at = document.activeElement;
+          if (at instanceof HTMLElement && at.closest('[data-sonner-toaster]')) at.blur();
+        }}
+      >
+        <Toaster
+          position="bottom-center"
+          offset={{ bottom: 'var(--day)' }}
+          mobileOffset={{ bottom: 'var(--day)' }}
+          containerAriaLabel="Thông báo"
+          toastOptions={{ unstyled: true, classNames: { toast: 'bao', title: 'bao__ten', description: 'bao__ta' } }}
+        />
+      </div>
     </div>
   );
 }

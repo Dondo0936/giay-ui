@@ -62,7 +62,11 @@ export function Preview({ job }: { job: Job }) {
     () => (label: string) => {
       setPicking(false);
       if (!label) return;
-      patchJob(job.id, ({ pins = [] }) => ({ pins: [...pins, { kind: 'element', label }] }));
+      patchJob(job.id, ({ pins = [] }) => ({
+        pins: pins.some((one) => one.kind === 'element' && one.label === label)
+          ? pins
+          : [...pins, { kind: 'element', label }],
+      }));
       document.querySelector<HTMLElement>('.t-soan textarea')?.focus();
     },
     [job.id],

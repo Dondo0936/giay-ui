@@ -215,7 +215,8 @@ export function whenText(when: When) {
 /** Lần chạy kế tiếp, viết theo cách người ta nói. */
 export function nextRun(when: When, now = new Date()) {
   if (when.kind === 'event') return 'Chờ sẵn';
-  if (when.kind === 'once') return new Date(`${when.date}T${when.time}`) < now ? 'Đã qua ngày hẹn' : 'Chạy một lần';
+  if (when.kind === 'once')
+    return new Date(`${when.date}T${when.time.padStart(5, '0')}`) < now ? 'Đã qua ngày hẹn' : 'Chạy một lần';
   const [hour, minute] = when.time.split(':').map(Number);
   for (let ahead = 0; ahead < 8; ahead++) {
     const day = new Date(now);

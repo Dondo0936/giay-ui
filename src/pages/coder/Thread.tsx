@@ -123,8 +123,8 @@ function TurnView({ job, turn, live }: { job: Job; turn: Turn; live: boolean }) 
               {note.text}
             </p>
           ))}
-          {turn.pins?.map((pin) => (
-            <code key={pin.label}>{pin.label}</code>
+          {turn.pins?.map((pin, i) => (
+            <code key={`${pin.label}-${i}`}>{pin.label}</code>
           ))}
         </div>
         <Tool

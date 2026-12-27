@@ -242,6 +242,10 @@
   font-weight: 600;
 }
 
+.t-dau .giay-nav__nut:is(:hover, [aria-expanded='true']) {
+  background: var(--re);
+}
+
 /* Danh sách việc */
 
 .t-ds {
@@ -437,15 +441,23 @@
 .t-vach::before {
   content: '';
   position: absolute;
-  inset: -4px;
 }
 
 .t-vach[aria-orientation='vertical'] {
+  z-index: 6;
   cursor: col-resize;
+}
+
+.t-vach[aria-orientation='vertical']::before {
+  inset: 0 -4px;
 }
 
 .t-vach[aria-orientation='horizontal'] {
   cursor: row-resize;
+}
+
+.t-vach[aria-orientation='horizontal']::before {
+  inset: -4px 0;
 }
 
 /* Đang kéo mà lướt qua trang xem thử thì khung đó không được nuốt mất con trỏ */
@@ -1807,5 +1819,18 @@
   .t-dau__ten > span,
   .t-nhanh > p:first-of-type {
     display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .t-tep {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .t-tep__ds {
+    max-height: 148px;
+    border-right: 0;
+    border-bottom: 1px solid var(--ke);
   }
 }

@@ -33,7 +33,9 @@ export function AgentPage() {
     setPopup(null);
     // Nút đã mở hộp có thể không còn, như phiếu vừa đóng dấu. Khi đó tiêu điểm về khung chat.
     requestAnimationFrame(() => {
-      if (document.activeElement === document.body) document.querySelector<HTMLElement>('.khung')?.focus();
+      if (document.activeElement === document.body) {
+        document.querySelector<HTMLElement>('.khung')?.focus({ preventScroll: true });
+      }
     });
   }, []);
 
@@ -129,13 +131,23 @@ export function AgentPage() {
             />
           )}
           <Palette open={searching} onOpen={setSearching} />
-          <Toaster
-            position="top-center"
-            containerAriaLabel="Thông báo"
-            offset={{ top: call?.mini ? 136 : 72 }}
-            mobileOffset={{ top: call?.mini ? 136 : 68 }}
-            toastOptions={{ className: 'bao' }}
-          />
+          {/*
+            Bấm thông báo xong thì trả tiêu điểm lại ngay, tránh việc thư viện kéo con trỏ về chỗ cũ khi người dùng đã chuyển sang ô khác.
+          */}
+          <div
+            onClick={() => {
+              const at = document.activeElement;
+              if (at instanceof HTMLElement && at.closest('[data-sonner-toaster]')) at.blur();
+            }}
+          >
+            <Toaster
+              position="top-center"
+              containerAriaLabel="Thông báo"
+              offset={{ top: call?.mini ? 136 : 72 }}
+              mobileOffset={{ top: call?.mini ? 136 : 68 }}
+              toastOptions={{ className: 'bao' }}
+            />
+          </div>
         </FloatingDelayGroup>
       </FloatingTree>
     </PopupContext>
@@ -220,7 +232,7 @@ function Pane({ bot, panel, onBack, onPanel, onCall, onComputer }: PaneProps) {
   }, []);
 
   return (
-    <main {...drop.getRootProps({ className: 'khung' })}>
+    <main {...drop.getRootProps({ className: 'khung' })} tabIndex={-1}>
       <input {...drop.getInputProps({ 'aria-label': 'Chọn tệp để gửi' })} />
       <ChatHead bot={bot} panel={panel} onBack={onBack} onCall={onCall} onPanel={onPanel} onComputer={onComputer} />
       <Talk

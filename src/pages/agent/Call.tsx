@@ -42,12 +42,13 @@ export function Call({
   const control = useRef<AbortController>(null);
   const lines = useRef<Said[]>([]);
   const since = useRef(0);
+  const answering = useRef(false);
 
   const add = (line: Said) => {
     lines.current = [...lines.current, line];
     setSaid(lines.current);
   };
-  const speak = async (text: string, signal: AbortSignal) => {
+  const speak = async (text: string, signal: AbortSignal, listenAfter = true) => {
     setPhase('talk');
     const words = text.split(' ');
     for (let i = 1; i <= words.length; i++) {
@@ -55,11 +56,15 @@ export function Call({
       await pause(/[.,?]$/.test(words[i - 1]) ? 330 : 170, signal);
     }
     add({ me: false, text });
-    setPhase('listen');
+    if (listenAfter) {
+      answering.current = false;
+      setPhase('listen');
+    }
   };
   const dial = () => {
     control.current?.abort();
     const { signal } = (control.current = new AbortController());
+    answering.current = false;
     setPhase('connect');
     void (async () => {
       await pause(1700, signal);
@@ -89,7 +94,10 @@ export function Call({
     onEnd();
   };
   const answer = (phrase: Phrase) => {
+    if (answering.current || phase !== 'listen') return;
+    answering.current = true;
     const { signal } = control.current!;
+    setPhase('talk');
     add({ me: true, text: phrase.text });
     setUsed((all) => [...all, phrase.text]);
     setCaption('');
@@ -97,7 +105,7 @@ export function Call({
       await pause(500, signal);
       const { routine } = phrase;
       if (routine) patchBot(id, ({ routines }) => ({ routines: [...routines, { ...routine, id: newId('viec') }] }));
-      await speak(phrase.reply, signal);
+      await speak(phrase.reply, signal, !phrase.end);
       if (!phrase.end) return;
       await pause(700, signal);
       hangUp();

@@ -3,6 +3,7 @@ import { GrainGradient } from '@paper-design/shaders-react';
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Toaster, toast } from 'sonner';
+import { PageNav } from '../../components/PageNav';
 import { makeClock, useTime } from './clock';
 import { Tool } from './controls';
 import { EditorProvider, type Command, type Editor, type Payload, type Spot, type Tab } from './editor';
@@ -168,9 +169,10 @@ export function EditorPage() {
   /** Bỏ phần trái của một cảnh thì đường cắt về đầu phần còn lại. */
   function dropLeft() {
     const id = underHead();
-    const { start } = shots[indexAt(shots, clock.get())];
+    const shot = shots[indexAt(shots, clock.get())];
+    if (!id && !shot) return;
     const next = cutAway(film, 'start', clock.get(), id, linked);
-    if (next !== film && edit(next) && !id) clock.set(start);
+    if (next !== film && edit(next) && !id && shot) clock.set(shot.start);
   }
 
   /** Không chọn gì thì các lệnh xóa, nhân đôi áp vào cảnh dưới đường cắt. */
@@ -209,10 +211,15 @@ export function EditorPage() {
     setSheet(undefined);
     if ('text' in payload) {
       const item = { ...asText(payload.text, payload.style, start), ...at };
-      edit(put(film, item, spot.track, spot.fresh));
+      if (!edit(put(film, item, spot.track, spot.fresh))) return;
       select(item.id);
+      setSheet('sua');
       // Chữ vừa thêm được bôi đen sẵn để gõ đè lên
-      requestAnimationFrame(() => (document.getElementById('noi-dung') as HTMLTextAreaElement).select());
+      requestAnimationFrame(() => {
+        const field = document.getElementById('noi-dung') as HTMLTextAreaElement | null;
+        field?.focus({ preventScroll: true });
+        field?.select();
+      });
       return;
     }
     const { media } = payload;
@@ -375,9 +382,15 @@ export function EditorPage() {
       label: 'Xem toàn màn hình',
       keys: 'F',
       icon: <Full />,
-      run: () => document.querySelector('.khung')!.requestFullscreen(),
+      run: () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else {
+          document.querySelector('.khung')?.requestFullscreen().catch(() => {});
+        }
+      },
     },
-    { id: 'palette', label: 'Tìm lệnh', keys: '⌘K', icon: <Search />, run: () => setSearching(true) },
+    { id: 'palette', label: 'Tìm lệnh', keys: '⌘K', icon: <Search />, run: () => setSearching((open) => !open) },
     { id: 'export', label: 'Xuất video', icon: <Next />, run: () => setExporting(true) },
     { id: 'import', label: 'Thêm tệp của bạn', icon: <Plus />, run: () => browse() },
     { id: 'clear', label: 'Dọn bàn, làm phim mới', icon: <Bin />, run: clear },
@@ -419,17 +432,35 @@ export function EditorPage() {
   function onKeyDown(event: KeyboardEvent) {
     const on = event.target as HTMLElement;
     const key = event.key.toLowerCase();
+    if ((event.metaKey || event.ctrlKey) && key === 'k') {
+      if (exporting) return;
+      event.preventDefault();
+      setSearching((open) => !open);
+      return;
+    }
+    if (searching || exporting || on.closest('[role="dialog"], [role="menu"]')) return;
     if (event.metaKey || event.ctrlKey) {
-      const name = { k: 'palette', z: event.shiftKey ? 'redo' : 'undo', y: 'redo', d: 'copy' }[key];
+      const name = { z: event.shiftKey ? 'redo' : 'undo', y: 'redo', d: 'copy' }[key];
       if (!name) return;
       event.preventDefault();
       if (!command(name).disabled) command(name).run();
       return;
     }
-    if (searching || event.altKey || on.closest('[role="dialog"]')) return;
-    if (on.matches('textarea, select, input:not([type="radio"], [type="range"])')) return;
+    if (event.altKey) return;
+    if (on.matches('textarea, select, input:not([type="radio"], [type="range"])')) {
+      if (key === 'escape' && !on.matches('select')) {
+        event.preventDefault();
+        on.blur();
+        if (on.id === 'noi-dung') select(undefined);
+      }
+      return;
+    }
     const field = on.matches('input');
     const nudge = event.shiftKey ? 1 : FRAME;
+    const invoke = (id: string) => {
+      const one = command(id);
+      return one.disabled ? undefined : one.run;
+    };
     const run = {
       ' ': on.matches('button') ? undefined : play,
       arrowleft: field ? undefined : () => seek(clock.get() - nudge),
@@ -437,18 +468,18 @@ export function EditorPage() {
       home: () => seek(0),
       end: () => seek(total),
       escape: () => select(undefined),
-      s: command('cut').run,
-      q: command('cut-start').run,
-      w: command('cut-end').run,
-      n: command('snap').run,
-      l: command('link').run,
-      f: command('full').run,
-      z: event.shiftKey ? command('fit').run : undefined,
+      s: invoke('cut'),
+      q: invoke('cut-start'),
+      w: invoke('cut-end'),
+      n: invoke('snap'),
+      l: invoke('link'),
+      f: invoke('full'),
+      z: event.shiftKey ? invoke('fit') : undefined,
       '+': () => grow(1.4),
       '=': () => grow(1.4),
       '-': () => grow(1 / 1.4),
-      delete: drop,
-      backspace: drop,
+      delete: invoke('remove'),
+      backspace: invoke('remove'),
     }[key];
     if (!run) return;
     event.preventDefault();
@@ -521,14 +552,20 @@ export function EditorPage() {
           {...getRootProps({
             className: 'ban',
             style: { '--cao-dung': `${tall}px` },
-            onMouseDown: (event: React.MouseEvent) =>
-              (event.target as HTMLElement).closest('button:not([draggable])') && event.preventDefault(),
+            onMouseDown: (event: React.MouseEvent) => {
+              if (!(event.target as HTMLElement).closest('button:not([draggable])')) return;
+              event.preventDefault();
+              const at = document.activeElement;
+              if (at instanceof HTMLElement && at.matches('input, textarea, select') && !at.closest('[role="dialog"]')) {
+                at.blur();
+              }
+            },
           } as object)}
         >
           <input {...getInputProps({ 'aria-label': 'Chọn tệp phim, ảnh hoặc nhạc' })} />
 
           <header className="dau">
-            <b>Kéo</b>
+            <PageNav current="editor" />
             <input
               className="dau__ten"
               value={film.title}
@@ -673,7 +710,19 @@ export function EditorPage() {
             </div>
           )}
           <Palette open={searching} onOpen={setSearching} actions={actions} />
-          <Toaster position="bottom-center" toastOptions={{ className: 'bao' }} />
+          {/*
+            Bấm vào thông báo xong thì bỏ tiêu điểm ngay để thư viện không tự kéo tiêu điểm về nút cũ
+            khi người dùng đã bấm sang ô khác.
+          */}
+          <div
+            style={{ display: 'contents' }}
+            onClick={() => {
+              const at = document.activeElement;
+              if (at instanceof HTMLElement && at.closest('[data-sonner-toaster]')) at.blur();
+            }}
+          >
+            <Toaster position="bottom-center" containerAriaLabel="Thông báo" toastOptions={{ className: 'bao' }} />
+          </div>
         </div>
       </FloatingDelayGroup>
     </EditorProvider>
